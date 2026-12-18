@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.env
+.env.*
+# dist/ SÍ va en git: npx -y github:placapi/placapi-mcp lo ejecuta sin compilar.

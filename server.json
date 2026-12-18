@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.placapi/placapi-mcp",
+  "title": "PlacApi",
+  "description": "RUNT, SIMIT, SOAT, FASECOLDA, antecedentes y RUES de Colombia por API. Además Perú, Chile y México.",
+  "websiteUrl": "https://placapi.com",
+  "repository": {
+    "url": "https://github.com/placapi/placapi-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@placapi/mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PLACAPI_API_KEY",
+          "description": "API key de PlacApi. Se genera en https://placapi.com/integracion",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

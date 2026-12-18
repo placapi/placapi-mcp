@@ -1,0 +1,64 @@
+{
+  "name": "@placapi/mcp",
+  "version": "0.1.0",
+  "description": "Servidor MCP oficial de PlacApi: RUNT, SIMIT, SOAT, tecnomecánica, FASECOLDA, impuesto vehicular, pico y placa, antecedentes y RUES de Colombia para Claude, Cursor y otros agentes de IA.",
+  "mcpName": "io.github.placapi/placapi-mcp",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "colombia",
+    "runt",
+    "simit",
+    "soat",
+    "fasecolda",
+    "tecnomecanica",
+    "pico-y-placa",
+    "placa",
+    "vehiculo",
+    "kyc",
+    "antecedentes",
+    "rues",
+    "api"
+  ],
+  "homepage": "https://placapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/placapi/placapi-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/placapi/placapi-mcp/issues"
+  },
+  "author": "PlacApi (https://placapi.com)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "placapi-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "LICENSE.es",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "update-openapi": "node scripts/generate.mjs --fetch && tsc",
+    "build": "node scripts/generate.mjs && tsc",
+    "test": "node test/smoke.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "typescript": "^7.1.2"
+  }
+}
