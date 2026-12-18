@@ -1,5 +1,7 @@
 # PlacApi MCP: RUNT, SIMIT, SOAT y FASECOLDA de Colombia para agentes de IA
 
+[![placapi/placapi-mcp MCP server](https://glama.ai/mcp/servers/placapi/placapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/placapi/placapi-mcp)
+
 Servidor MCP oficial de **[PlacApi](https://placapi.com)**. Le da a Claude, Cursor, VS Code y a
 cualquier cliente compatible con el Model Context Protocol <!-- TOTAL -->89<!-- /TOTAL --> herramientas para consultar
 registros oficiales de **Colombia** y recibir la respuesta en JSON:
@@ -30,6 +32,15 @@ Es un cliente delgado sobre la API REST pública de PlacApi: cada herramienta es
 - «¿La placa ABC123 tiene pico y placa hoy en Bogotá?»
 - «Antes de contratar al conductor, revisa sus antecedentes disciplinarios, fiscales y judiciales y el estado de su licencia.»
 - «¿Este proveedor (te paso su NIT) está activo en el RUES y ha contratado con el Estado?»
+
+## Pruébalo en Glama
+
+El servidor está listado en [Glama](https://glama.ai/mcp/servers/placapi/placapi-mcp). Ahí puedes:
+
+- ver todas las herramientas y su puntaje de calidad;
+- probar el servidor en línea con el [MCP Inspector](https://glama.ai/mcp/inspector) antes de instalarlo.
+
+[![placapi/placapi-mcp MCP server](https://glama.ai/mcp/servers/placapi/placapi-mcp/badges/card.svg)](https://glama.ai/mcp/servers/placapi/placapi-mcp)
 
 ## Instalación
 
