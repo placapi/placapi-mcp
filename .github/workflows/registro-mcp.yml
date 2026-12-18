@@ -1,0 +1,31 @@
+# Publica server.json en el Registro oficial de MCP (registry.modelcontextprotocol.io).
+# Usa OIDC de GitHub Actions: sin tokens guardados, y es la única vía para el namespace de la
+# organización (io.github.placapi/*). Antes de correrlo, la versión de server.json tiene que
+# existir ya en npm (@placapi/mcp).
+name: Publicar en el Registro de MCP
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --version
+
+      - name: Autenticar con OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publicar
+        run: ./mcp-publisher publish
