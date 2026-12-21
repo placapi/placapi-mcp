@@ -44,7 +44,7 @@ El servidor está listado en [Glama](https://glama.ai/mcp/servers/placapi/placap
 
 ## Instalación
 
-Requiere Node.js 18 o superior.
+El paquete oficial en npm es [`@placapi/mcp`](https://www.npmjs.com/package/@placapi/mcp). Requiere Node.js 18 o superior.
 
 ### 1. La API key
 
@@ -61,7 +61,7 @@ configuración).
   "mcpServers": {
     "placapi": {
       "command": "npx",
-      "args": ["-y", "github:placapi/placapi-mcp"],
+      "args": ["-y", "@placapi/mcp"],
       "env": { "PLACAPI_API_KEY": "tu_api_key" }
     }
   }
@@ -71,7 +71,7 @@ configuración).
 **Claude Code**:
 
 ```bash
-claude mcp add placapi -e PLACAPI_API_KEY=tu_api_key -- npx -y github:placapi/placapi-mcp
+claude mcp add placapi -e PLACAPI_API_KEY=tu_api_key -- npx -y @placapi/mcp
 ```
 
 **Cursor**: el mismo bloque `mcpServers` de Claude Desktop, en `~/.cursor/mcp.json` (o en
@@ -88,7 +88,7 @@ claude mcp add placapi -e PLACAPI_API_KEY=tu_api_key -- npx -y github:placapi/pl
     "placapi": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "github:placapi/placapi-mcp"],
+      "args": ["-y", "@placapi/mcp"],
       "env": { "PLACAPI_API_KEY": "${input:placapi-key}" }
     }
   }
@@ -123,10 +123,14 @@ docker build -t placapi-mcp https://github.com/placapi/placapi-mcp.git
 
 ## Cobro
 
-Cada consulta descuenta créditos de tu cuenta. Cuántos, lo dice la descripción de cada herramienta
-y la tabla de abajo; la mayoría cuesta 1. Los créditos se compran en <https://placapi.com/comprar>,
-no vencen y no hay mensualidad. Una consulta que falla porque la fuente oficial no respondió
-(`502`) no se cobra.
+La [tarifa por crédito](https://placapi.com/comprar) depende de cuántos compres a la vez.
+Cada herramienta indica cuántos créditos consume una respuesta con datos. Los créditos no
+vencen y no hay mensualidad. Una falla de la fuente oficial (`502`) no se cobra.
+
+Para revisar el SOAT y la tecnomecánica de 100 vehículos en Colombia, compara las dos
+[opciones de consulta por placa](https://placapi.com/api-consulta-masiva-placas-colombia).
+Con el documento del propietario actual, usa `colombia_consulta_vehicular_runt`. Con la placa
+sola, usa `colombia_ficha_runt_soat_tecnomecanica_por_placa`. Cada opción tiene un costo distinto.
 
 ## Respuestas y errores
 
@@ -139,13 +143,9 @@ algunas fuentes oficiales tardan 30 a 60.
 | `400` | Faltan datos o tienen mal formato; el cuerpo dice cuál. |
 | `401` | Falta la API key o no es válida. |
 | `402` | Sin créditos: el cuerpo trae `costo`, `saldo` y el enlace `comprar`. |
-| `404` | La fuente oficial no tiene ese registro. |
+| `404` | Sin registro. El cobro depende del servicio y del código. Consulta la [guía de errores](https://placapi.com/docs/errores). |
 | `429` | Límite de consultas por minuto: esperar lo que indica `Retry-After`. |
 | `502` | La fuente oficial falló; reintentar suele funcionar. |
-
-La ficha del RUNT con `colombia_consulta_vehicular_runt` pide la placa y el documento del
-propietario activo, como el registro oficial. Si solo tienes la placa, usa
-`colombia_ficha_runt_soat_tecnomecanica_por_placa`.
 
 ## Herramientas
 
@@ -366,13 +366,13 @@ Ecuador and Brazil with the same key.
 Get an API key at <https://placapi.com/integracion> and add the server to your client:
 
 ```bash
-claude mcp add placapi -e PLACAPI_API_KEY=your_api_key -- npx -y github:placapi/placapi-mcp
+claude mcp add placapi -e PLACAPI_API_KEY=your_api_key -- npx -y @placapi/mcp
 ```
 
-For Claude Desktop, Cursor and VS Code, use the JSON blocks above. Every call consumes credits from
-your PlacApi account; the cost is stated in each tool's description. Responses are the API's JSON,
-unchanged; errors return `HTTP <status>` followed by the API's response body. API reference:
-<https://placapi.com/docs>.
+For Claude Desktop, Cursor and VS Code, use the JSON blocks above. Each tool lists its cost in
+credits. See [pricing](https://placapi.com/comprar) and [billing for empty results](https://placapi.com/docs/errores).
+The server returns the original JSON response. Errors include `HTTP <status>` followed by the
+response body. See the [API reference](https://placapi.com/docs).
 
 ## Licencia
 
