@@ -111,6 +111,8 @@ export const TOOL_NAMES = {
   "identidad-mx": "mexico_identidad_curp",
   "cedula-profesional-mx": "mexico_cedula_profesional_sep",
   "ine-mx": "mexico_validacion_ine",
+  "vehiculo-mx": "mexico_vehiculo_por_placa",
+  "soat-mx": "mexico_reporte_de_robo_por_vin",
   "multas-mx": "mexico_multas_cdmx",
   "verificacion-mx": "mexico_verificacion_vehicular_cdmx",
   "licencia-mx": "mexico_licencia_de_conducir",

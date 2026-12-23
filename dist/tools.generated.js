@@ -1,6 +1,6 @@
 // GENERADO por scripts/generate.mjs desde openapi.json (PlacApi API 1.0.0).
 // No editar a mano: cambiar el OpenAPI o scripts/tool-names.mjs y correr `npm run build`.
-export const PACKAGE_VERSION = "0.1.1";
+export const PACKAGE_VERSION = "0.1.2";
 export const TOOLS = [
     {
         "name": "colombia_ficha_runt_soat_tecnomecanica_por_placa",
@@ -3936,6 +3936,39 @@ export const TOOLS = [
         }
     },
     {
+        "name": "mexico_vehiculo_por_placa",
+        "title": "Vehículo México",
+        "description": "Vehículo México. Ficha técnica de un vehículo mexicano por placa, desde el registro público vehicular nacional, más su estado de robo cruzado contra cuatro fuentes: procuración de justicia local, aseguradoras, avisos ministeriales y el registro de robo de EE. UU./Canadá. Devuelve los 13 campos canónicos comunes a todos los países; los que el registro no publica llegan en `null` y quedan listados en `cobertura.noPublicados`. En `reporteRobo`, `reportado` es `true` si alguna fuente reporta, `false` si ninguna lo hace y `null` cuando ninguna respondió; `status` es `danger` con reporte, `ok` si las cuatro fuentes respondieron sin reporte e `info` si faltó alguna (la que no respondió llega en `null` dentro de `fuentes`). Cuesta 1 crédito por consulta con datos.",
+        "path": "/vehiculo-mx",
+        "inputSchema": {
+            "type": "object",
+            "required": [
+                "placa"
+            ],
+            "properties": {
+                "placa": {
+                    "type": "string",
+                    "examples": [
+                        "ABC1234"
+                    ],
+                    "description": "Placa mexicana, sin guiones ni espacios (5 a 7 caracteres alfanuméricos)."
+                },
+                "refresh": {
+                    "type": "boolean",
+                    "examples": [
+                        false
+                    ],
+                    "description": "Ignora la caché y vuelve a consultar la fuente oficial. Ojo: una consulta refrescada con datos siempre cobra (el hit de caché no)."
+                }
+            },
+            "examples": [
+                {
+                    "placa": "ABC1234"
+                }
+            ]
+        }
+    },
+    {
         "name": "mexico_multas_cdmx",
         "title": "Multas México (CDMX)",
         "description": "Multas México (CDMX). Multas de tránsito y sanciones de un vehículo de la Ciudad de México por placa, desde la consulta pública de adeudos de la Secretaría de Administración y Finanzas de la CDMX. Devuelve las infracciones de tránsito (con folio, fecha, situación, motivo, fundamento del reglamento y sanción en unidades de cuenta) y las sanciones de medio ambiente, más la tenencia año por año. El registro publica HISTORIAL: las pagadas vienen con `situacion: \"Pagada\"`, y `infraccionesPendientes` / `sancionesPendientes` son el corte vivo. La sanción está en UMA (unidades de cuenta), no en pesos: el portal no lo convierte en esta respuesta. Cuesta 1 crédito por consulta con datos.",
@@ -4066,6 +4099,39 @@ export const TOOLS = [
             "examples": [
                 {
                     "curp": "AAAA000000HDFXXX01"
+                }
+            ]
+        }
+    },
+    {
+        "name": "mexico_reporte_de_robo_por_vin",
+        "title": "Reporte de robo México (VIN)",
+        "description": "Reporte de robo México (VIN). Reporte de robo de un vehículo mexicano por VIN (NIV/número de serie), desde el registro público vehicular nacional: el estado de robo cruza cuatro fuentes (procuración de justicia local, aseguradoras, avisos ministeriales y el registro de robo de EE. UU./Canadá) y se entrega en `reportado`, con el veredicto en `mensaje` y el detalle por fuente en `fuentes` (`null` = esa fuente no respondió). `mensaje` es `CON REPORTE DE ROBO` si alguna lo reporta, `SIN REPORTE DE ROBO` solo si respondieron las cuatro y `CONSULTA INCOMPLETA` si faltó alguna; `status` es `danger`, `ok` e `info`, en ese orden. Si no respondió ninguna, es un 502 y no cobra. Un VIN fuera del padrón responde 404 `no_inscrito` y no cobra. Cuesta 1 crédito por consulta con datos.",
+        "path": "/soat-mx",
+        "inputSchema": {
+            "type": "object",
+            "required": [
+                "vin"
+            ],
+            "properties": {
+                "vin": {
+                    "type": "string",
+                    "examples": [
+                        "3VWFE21C04M000001"
+                    ],
+                    "description": "VIN/NIV de 11 a 17 caracteres alfanuméricos (sin I, O ni Q). Alias aceptados: `niv`, `serie`."
+                },
+                "refresh": {
+                    "type": "boolean",
+                    "examples": [
+                        false
+                    ],
+                    "description": "Ignora la caché y vuelve a consultar la fuente oficial. Ojo: una consulta refrescada con datos siempre cobra (el hit de caché no)."
+                }
+            },
+            "examples": [
+                {
+                    "vin": "3VWFE21C04M000001"
                 }
             ]
         }

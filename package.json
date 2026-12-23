@@ -1,6 +1,6 @@
 {
   "name": "@placapi/mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Servidor MCP oficial de PlacApi: RUNT, SIMIT, SOAT, tecnomecánica, FASECOLDA, impuesto vehicular, pico y placa, antecedentes y RUES de Colombia para Claude, Cursor y otros agentes de IA.",
   "mcpName": "io.github.placapi/placapi-mcp",
   "keywords": [

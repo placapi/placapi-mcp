@@ -3,7 +3,7 @@
 [![placapi/placapi-mcp MCP server](https://glama.ai/mcp/servers/placapi/placapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/placapi/placapi-mcp)
 
 Servidor MCP oficial de **[PlacApi](https://placapi.com)**. Le da a Claude, Cursor, VS Code y a
-cualquier cliente compatible con el Model Context Protocol <!-- TOTAL -->90<!-- /TOTAL --> herramientas para consultar
+cualquier cliente compatible con el Model Context Protocol <!-- TOTAL -->92<!-- /TOTAL --> herramientas para consultar
 registros oficiales de **Colombia** y recibir la respuesta en JSON:
 
 - **Vehículo por placa**: la ficha del **RUNT**, el **SOAT** y la **revisión tecnomecánica** con
@@ -293,16 +293,18 @@ datos.
 | `chile_recalls` | Recalls Chile | 1 |
 | `chile_tasacion_permiso_circulacion` | Tasación y permiso de circulación Chile | 1 |
 
-### México (6)
+### México (8)
 
 | Herramienta | Qué consulta | Créditos |
 |---|---|---|
 | `mexico_identidad_curp` | Identidad México (CURP) | 2 |
 | `mexico_cedula_profesional_sep` | Cédula profesional México (SEP) | 1 |
 | `mexico_validacion_ine` | Validación INE México (Finanzas CDMX) | 1 |
+| `mexico_vehiculo_por_placa` | Vehículo México | 1 |
 | `mexico_multas_cdmx` | Multas México (CDMX) | 1 |
 | `mexico_verificacion_vehicular_cdmx` | Verificación México (CDMX) | 1 |
 | `mexico_licencia_de_conducir` | Licencia México (CDMX, GRO, MIC, PUE y BCN) | 1 |
+| `mexico_reporte_de_robo_por_vin` | Reporte de robo México (VIN) | 1 |
 
 ### Ecuador (2)
 
