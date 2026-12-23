@@ -69,6 +69,7 @@ export const TOOL_NAMES = {
   "telefono": "colombia_fecha_creacion_linea_movil",
 
   // Colombia: empresas y Estado
+  "sarlaft": "colombia_verificacion_sarlaft_listas_pep_antecedentes",
   "rues": "colombia_registro_mercantil_rues",
   "estados-financieros": "colombia_estados_financieros_supersociedades",
   "secop": "colombia_contratos_estatales_secop",

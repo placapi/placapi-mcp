@@ -3,7 +3,7 @@
 [![placapi/placapi-mcp MCP server](https://glama.ai/mcp/servers/placapi/placapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/placapi/placapi-mcp)
 
 Servidor MCP oficial de **[PlacApi](https://placapi.com)**. Le da a Claude, Cursor, VS Code y a
-cualquier cliente compatible con el Model Context Protocol <!-- TOTAL -->89<!-- /TOTAL --> herramientas para consultar
+cualquier cliente compatible con el Model Context Protocol <!-- TOTAL -->90<!-- /TOTAL --> herramientas para consultar
 registros oficiales de **Colombia** y recibir la respuesta en JSON:
 
 - **Vehículo por placa**: la ficha del **RUNT**, el **SOAT** y la **revisión tecnomecánica** con
@@ -155,7 +155,7 @@ datos.
 <!-- HERRAMIENTAS:INICIO -->
 <!-- Generado por scripts/generate.mjs: no editar a mano. -->
 
-### Colombia (58)
+### Colombia (59)
 
 #### Consulta solo con la placa
 
@@ -167,7 +167,7 @@ datos.
 
 | Herramienta | Qué consulta | Créditos |
 |---|---|---|
-| `colombia_informe_vehicular_completo` | Consulta full (todo en uno) | 3 |
+| `colombia_informe_vehicular_completo` | Consulta full (todo en uno) | 4 |
 
 #### Vehículo (RUNT)
 
@@ -249,7 +249,7 @@ datos.
 
 | Herramienta | Qué consulta | Créditos |
 |---|---|---|
-| `colombia_certificados_antecedentes_pdf` | Certificados de antecedentes en PDF | 10 |
+| `colombia_certificados_antecedentes_pdf` | Certificados de antecedentes en PDF | 8 |
 | `colombia_certificado_tecnomecanica_pdf` | Certificado de tecnomecánica en PDF | 2 |
 
 #### Empresas y Estado
@@ -257,6 +257,7 @@ datos.
 | Herramienta | Qué consulta | Créditos |
 |---|---|---|
 | `colombia_deudores_morosos_bogota` | Deudores morosos de Bogotá (distrital) | 1 |
+| `colombia_verificacion_sarlaft_listas_pep_antecedentes` | Verificación SARLAFT | 7 |
 | `colombia_contratos_estatales_secop` | Contratación estatal (SECOP II) | 1 |
 | `colombia_procesos_judiciales` | Procesos judiciales | 1 |
 | `colombia_procesos_judiciales_por_juzgado` | Procesos judiciales por juzgado/ponente | 1 |

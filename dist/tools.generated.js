@@ -1,6 +1,6 @@
 // GENERADO por scripts/generate.mjs desde openapi.json (PlacApi API 1.0.0).
 // No editar a mano: cambiar el OpenAPI o scripts/tool-names.mjs y correr `npm run build`.
-export const PACKAGE_VERSION = "0.1.0";
+export const PACKAGE_VERSION = "0.1.1";
 export const TOOLS = [
     {
         "name": "colombia_ficha_runt_soat_tecnomecanica_por_placa",
@@ -38,7 +38,7 @@ export const TOOLS = [
     {
         "name": "colombia_informe_vehicular_completo",
         "title": "Colombia: Consulta full (todo en uno)",
-        "description": "Consulta full (todo en uno) en Colombia. Todo el conjunto de fuentes en UNA sola llamada, por placa y documento del propietario ACTIVO: bundle vehicular completo (RUNT —Registro Único Nacional de Tránsito—, SOAT, tecnomecánica, antecedentes, multas SIMIT, impuesto, avalúo FASECOLDA —con `fichaTecnica` de 38 campos y `origen`— y pico y placa) MÁS el historial de reclamaciones del vehículo ante aseguradoras —bloque `siniestros`: pérdidas totales y reparaciones indemnizadas, con la misma forma que devuelve `colombia_perdida_total_siniestros`— y la licencia de conducción del propietario (por la misma cédula). Cuesta 3 créditos por consulta con datos.",
+        "description": "Consulta full (todo en uno) en Colombia. Todo el conjunto de fuentes en UNA sola llamada, por placa y documento del propietario ACTIVO: bundle vehicular completo (RUNT —Registro Único Nacional de Tránsito—, SOAT, tecnomecánica, antecedentes, multas SIMIT, impuesto, avalúo FASECOLDA —con `fichaTecnica` de 38 campos y `origen`— y pico y placa) MÁS el historial de reclamaciones del vehículo ante aseguradoras —bloque `siniestros`: pérdidas totales y reparaciones indemnizadas, con la misma forma que devuelve `colombia_perdida_total_siniestros`— y la licencia de conducción del propietario (por la misma cédula). Cuesta 4 créditos por consulta con datos.",
         "path": "/consulta-full",
         "inputSchema": {
             "type": "object",
@@ -2561,7 +2561,7 @@ export const TOOLS = [
     {
         "name": "colombia_certificados_antecedentes_pdf",
         "title": "Colombia: Certificados de antecedentes en PDF",
-        "description": "Certificados de antecedentes en PDF (Colombia). Las cinco verificaciones de antecedentes de una persona por cédula en una sola llamada, cada una con su PDF para ver o descargar: disciplinarios (Procuraduría), fiscales (Contraloría), judiciales (Policía Nacional) y las listas de sanciones de OFAC y de la ONU. Procuraduría y Contraloría entregan el certificado original que expide la entidad (`pdf.tipo: \"oficial\"`), con su número o código de verificación. La Policía, OFAC y la ONU no expiden documento: para ellas el PDF es una constancia de consulta que emite PlacApi (`pdf.tipo: \"constancia\"`) y dice que no reemplaza un certificado de la entidad. Cuesta 10 créditos por consulta con datos.",
+        "description": "Certificados de antecedentes en PDF (Colombia). Las cinco verificaciones de antecedentes de una persona por cédula en una sola llamada, cada una con su PDF para ver o descargar: disciplinarios (Procuraduría), fiscales (Contraloría), judiciales (Policía Nacional) y las listas de sanciones de OFAC y de la ONU. Procuraduría y Contraloría entregan el certificado original que expide la entidad (`pdf.tipo: \"oficial\"`), con su número o código de verificación. La Policía, OFAC y la ONU no expiden documento: para ellas el PDF es una constancia de consulta que emite PlacApi (`pdf.tipo: \"constancia\"`) y dice que no reemplaza un certificado de la entidad. Cuesta 8 créditos por consulta con datos.",
         "path": "/certificado-antecedentes",
         "inputSchema": {
             "type": "object",
@@ -2595,7 +2595,7 @@ export const TOOLS = [
                     "examples": [
                         "JUAN PEREZ GOMEZ"
                     ],
-                    "description": "Nombre completo para OFAC y ONU. OPCIONAL si mandas el documento: sin él se toma el del registro. Obligatorio si solo pides `ofac` u `onu`."
+                    "description": "Nombre completo para OFAC y ONU, en alfabeto latino. OPCIONAL si mandas el documento: sin él se toma el del registro. Obligatorio si solo pides `ofac` u `onu`."
                 },
                 "consultas": {
                     "type": "array",
@@ -2728,6 +2728,84 @@ export const TOOLS = [
                 {
                     "tipoDocumento": "CC",
                     "documento": "0000000000"
+                }
+            ]
+        }
+    },
+    {
+        "name": "colombia_verificacion_sarlaft_listas_pep_antecedentes",
+        "title": "Colombia: Verificación SARLAFT",
+        "description": "Verificación SARLAFT en Colombia. Debida diligencia de una contraparte, persona o empresa, en una sola llamada: listas de sanciones y buscados (ONU, Unión Europea, OFAC, Reino Unido, FBI, DEA y Europol), registro nacional de Personas Expuestas Políticamente (PEP) y antecedentes disciplinarios, fiscales y judiciales. Devuelve un `resultado` (`sin_hallazgos`, `revisar`, `alerta` o `incompleto`), los `hallazgos` con su motivo y una constancia en PDF con la fecha de cada lista, para el soporte que exige el SARLAFT o el SAGRILAFT. Cada coincidencia dice si viene de una lista vinculante para Colombia y si se confirmó por documento (`identidad`), que es lo que separa a un sancionado de un homónimo. Cuesta 7 créditos por consulta con datos.",
+        "path": "/sarlaft",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "docType": {
+                    "type": "string",
+                    "examples": [
+                        "CC"
+                    ],
+                    "description": "Tipo de documento. Obligatorio salvo que envíes solo `nombre`.",
+                    "enum": [
+                        "CC",
+                        "NIT",
+                        "CE",
+                        "PA",
+                        "TI",
+                        "CD",
+                        "PPT",
+                        "PEP"
+                    ]
+                },
+                "docNumber": {
+                    "type": "string",
+                    "examples": [
+                        "1020304050"
+                    ],
+                    "description": "Número de documento. El NIT va con o sin dígito de verificación. Alias aceptado: `doc`."
+                },
+                "nombre": {
+                    "type": "string",
+                    "examples": [
+                        "JUAN PEREZ GOMEZ"
+                    ],
+                    "description": "Nombre completo o razón social. OPCIONAL con documento: se busca con el nombre del registro y, si lo envías, también con este. Va en alfabeto latino, como en el documento. Sin documento es obligatorio, y solo se consultan `listas` y `pep`."
+                },
+                "consultas": {
+                    "type": "array",
+                    "examples": [
+                        [
+                            "listas",
+                            "pep",
+                            "disciplinario",
+                            "fiscal",
+                            "judicial"
+                        ]
+                    ],
+                    "description": "Qué consultar: cualquier combinación de `listas`, `pep`, `disciplinario`, `fiscal`, `judicial` (arreglo en JSON o separadas por coma en GET). Por defecto, todas las que admite lo enviado. Solo se reservan los créditos de las pedidas.",
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "listas",
+                            "pep",
+                            "disciplinario",
+                            "fiscal",
+                            "judicial"
+                        ]
+                    }
+                },
+                "primerNombre": {
+                    "type": "string",
+                    "examples": [
+                        "JUAN"
+                    ],
+                    "description": "Primer nombre del titular. OPCIONAL: solo agiliza la consulta disciplinaria. No cambia el resultado."
+                }
+            },
+            "examples": [
+                {
+                    "docType": "CC",
+                    "docNumber": "1020304050"
                 }
             ]
         }
@@ -3217,7 +3295,7 @@ export const TOOLS = [
     {
         "name": "peru_consulta_vehicular",
         "title": "Vehículo Perú",
-        "description": "Vehículo Perú. Ficha técnica de un vehículo peruano por placa, desde el registro oficial de propiedad vehicular: marca, línea, año del modelo, color y VIN. Usa los 13 campos canónicos que comparte con la ficha de Chile; en Perú el registro publica 5 de ellos y el resto llega en `null`, listados en `cobertura.noPublicados`. Basta la placa, sin documento del propietario. Una placa fuera del registro responde 404 `no_encontrado` y no cobra. No incluye datos del propietario. Cuesta 1 crédito por consulta con datos.",
+        "description": "Vehículo Perú. Ficha técnica de un vehículo peruano por placa, desde el registro oficial de propiedad vehicular: marca, línea, año del modelo, color y VIN. Usa los 13 campos canónicos que comparte con la ficha de Chile; en Perú el registro publica 5 de ellos y el resto llega en `null`, listados en `cobertura.noPublicados`. Trae además `alertaRobo`: `true` si el registro muestra una alerta de robo, `false` si no la muestra y `null` si no se pudo saber. `status` es `danger` con alerta, `ok` sin ella e `info` si no se sabe. Basta la placa, sin documento del propietario. Una placa fuera del registro responde 404 `no_encontrado` y no cobra. No incluye datos del propietario. Cuesta 1 crédito por consulta con datos.",
         "path": "/vehiculo-pe",
         "inputSchema": {
             "type": "object",
@@ -3644,7 +3722,7 @@ export const TOOLS = [
     {
         "name": "chile_recalls",
         "title": "Recalls Chile",
-        "description": "Recalls Chile. Campañas de seguridad (recalls) de un vehículo en Chile, por `vin` o por `placa` (de la ficha sale el VIN). `campanas` trae las campañas que incluyen ese VIN en su lista de unidades afectadas: es la coincidencia firme (`coincidencia: \"vin_exacto\"`). Una campaña que publicó lista y no trae el VIN no aparece, aunque coincidan la marca y el modelo. `posibles` trae, aparte, las campañas que no publicaron lista y coinciden en marca y años (`marca_anio`) o además en modelo cuando se conoce (`marca_modelo_anio`): son para revisar, no un veredicto. Cada campaña trae fecha, defecto, riesgo, medida, si hubo accidentes reportados en Chile, el contacto de la marca y las referencias de la misma campaña en otros países. Cuesta 1 crédito por consulta con datos.",
+        "description": "Recalls Chile. Campañas de seguridad (recalls) de un vehículo en Chile, por `vin` o por `placa` (de la ficha sale el VIN). `campanas` trae las campañas que incluyen ese VIN en su lista de unidades afectadas: es la coincidencia firme (`coincidencia: \"vin_exacto\"`). Una campaña que publicó lista y no trae el VIN no aparece, aunque coincidan la marca y el modelo. `posibles` trae, aparte, las campañas que no publicaron lista (o todas, si no hay VIN con qué buscar en ella) y coinciden en marca y años (`marca_anio`) o además en modelo cuando se conoce (`marca_modelo_anio`): son para revisar, no un veredicto. Cuesta 1 crédito por consulta con datos.",
         "path": "/recall-cl",
         "inputSchema": {
             "type": "object",
@@ -4152,7 +4230,7 @@ export const TOOLS = [
                     "examples": [
                         "JUAN PEREZ GOMEZ"
                     ],
-                    "description": "Nombre completo de la persona o razón social. El orden no importa: la comparación es por palabras, sin tildes ni puntuación."
+                    "description": "Nombre completo de la persona o razón social. El orden no importa: la comparación es por palabras, sin tildes ni puntuación. Va en alfabeto latino, como en el documento."
                 },
                 "refresh": {
                     "type": "boolean",
@@ -4185,7 +4263,7 @@ export const TOOLS = [
                     "examples": [
                         "JUAN PEREZ GOMEZ"
                     ],
-                    "description": "Nombre completo de la persona o razón social, en cualquier orden. La comparación es por palabras, sin tildes ni puntuación, y cubre también los alias que registra cada lista."
+                    "description": "Nombre completo de la persona o razón social, en cualquier orden. La comparación es por palabras, sin tildes ni puntuación, y cubre también los alias que registra cada lista. Va en alfabeto latino, como en el documento."
                 },
                 "refresh": {
                     "type": "boolean",
