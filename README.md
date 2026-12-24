@@ -119,7 +119,7 @@ docker build -t placapi-mcp https://github.com/placapi/placapi-mcp.git
 |---|---|---|
 | `PLACAPI_API_KEY` | Sí | La API key de tu cuenta. |
 | `PLACAPI_TOOLS` | No | Carga solo algunas herramientas: prefijos separados por coma, como `colombia`, `peru` o `colombia_multas,colombia_avaluo`. Ocupa menos contexto en el agente. |
-| `PLACAPI_BASE_URL` | No | Base de la API. Por defecto `https://placapi.com/api`. |
+| `PLACAPI_BASE_URL` | No | Base de la API. Por defecto `https://placapi.com/api`. Con `https://sandbox.placapi.com/api` responde solo [datos de prueba](https://placapi.com/docs/sandbox) y no cobra. |
 
 ## Cobro
 
