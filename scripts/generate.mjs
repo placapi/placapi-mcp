@@ -217,7 +217,8 @@ async function main() {
         : / en /.test(summary.replace(/\([^)]*\)/g, ""))
           ? `${summary} (${countryLabel}).`
           : `${summary} en ${countryLabel}.`;
-    const description = [lead, body, credits(op["x-credits"])].filter(Boolean).join(" ");
+    // La marca va primero: los directorios de MCP muestran la descripción sola, fuera del servidor.
+    const description = `PlacApi: ${[lead, body, credits(op["x-credits"])].filter(Boolean).join(" ")}`;
 
     const media = op.requestBody?.content?.["application/json"];
     const raw = media?.schema ? convertSchema(spec, media.schema, clean) : { type: "object", properties: {} };

@@ -59,6 +59,7 @@ await check("cada herramienta trae inputSchema de objeto y su costo en créditos
   for (const t of tools) {
     assert.equal(t.inputSchema.type, "object", t.name);
     assert.match(t.description, /Cuesta \d+ cr[ée]ditos? por consulta con datos\.$/, t.name);
+    assert.match(t.description, /^PlacApi: \S/, t.name);
     assert.equal(t.annotations?.readOnlyHint, true, t.name);
   }
 });
