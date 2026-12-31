@@ -218,7 +218,9 @@ async function main() {
           ? `${summary} (${countryLabel}).`
           : `${summary} en ${countryLabel}.`;
     // La marca va primero: los directorios de MCP muestran la descripción sola, fuera del servidor.
-    const description = `PlacApi: ${[lead, body, credits(op["x-credits"])].filter(Boolean).join(" ")}`;
+    const docs = op.externalDocs?.url;
+    const reference = docs?.startsWith("https://placapi.com/docs/") ? `REST: ${docs}` : "";
+    const description = `PlacApi: ${[lead, body, reference, credits(op["x-credits"])].filter(Boolean).join(" ")}`;
 
     const media = op.requestBody?.content?.["application/json"];
     const raw = media?.schema ? convertSchema(spec, media.schema, clean) : { type: "object", properties: {} };

@@ -132,6 +132,17 @@ Para revisar el SOAT y la tecnomecánica de 100 vehículos en Colombia, compara 
 Con el documento del propietario actual, usa `colombia_consulta_vehicular_runt`. Con la placa
 sola, usa `colombia_ficha_runt_soat_tecnomecanica_por_placa`. Cada opción tiene un costo distinto.
 
+## INTERPOL Red Notices API · Notificaciones rojas por nombre
+
+`internacional_notificaciones_rojas_interpol` corresponde a
+[`POST /api/notificaciones-internacionales`](https://placapi.com/docs/notificaciones-internacionales).
+Acepta `nombres` (given names) o `apellidos` (family names), preferiblemente ambos en campos separados.
+No recibe una cédula. Pide al agente que distinga una coincidencia de nombre de una identidad confirmada.
+
+[Coverage and pricing](https://placapi.com/api-interpol-colombia) · Public Red Notices only.
+A new search costs one credit even with zero matches. A source error gives no verdict.
+Review potential matches manually. PlacApi is an independent provider.
+
 ## Respuestas y errores
 
 Una consulta exitosa devuelve el JSON de la API sin tocar. Un error devuelve `HTTP <código>` en la

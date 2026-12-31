@@ -1,7 +1,7 @@
 {
   "name": "@placapi/mcp",
-  "version": "0.1.3",
-  "description": "Servidor MCP oficial de PlacApi: RUNT, SIMIT, SOAT, tecnomecánica, FASECOLDA, impuesto vehicular, pico y placa, antecedentes y RUES de Colombia para Claude, Cursor y otros agentes de IA.",
+  "version": "0.1.4",
+  "description": "Servidor MCP oficial de PlacApi: RUNT, SIMIT, SOAT, tecnomecánica, FASECOLDA, impuesto vehicular, pico y placa, antecedentes y RUES de Colombia, y notificaciones rojas públicas de INTERPOL para Claude, Cursor y otros agentes de IA.",
   "mcpName": "io.github.placapi/placapi-mcp",
   "keywords": [
     "mcp",
@@ -18,6 +18,8 @@
     "vehiculo",
     "kyc",
     "antecedentes",
+    "interpol",
+    "red-notices",
     "rues",
     "api"
   ],

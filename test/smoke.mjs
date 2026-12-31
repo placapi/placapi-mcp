@@ -63,6 +63,11 @@ await check("cada herramienta trae inputSchema de objeto y su costo en créditos
     assert.equal(t.annotations?.readOnlyHint, true, t.name);
   }
 });
+await check("INTERPOL expone la referencia REST y admite uno o ambos campos de nombre", () => {
+  const t = tools.find((tool) => tool.name === "internacional_notificaciones_rojas_interpol");
+  assert.ok(t?.description.includes("https://placapi.com/docs/notificaciones-internacionales"));
+  assert.deepEqual(t.inputSchema.anyOf, [{ required: ["nombres"] }, { required: ["apellidos"] }]);
+});
 await check("ningún texto dice gratis, free tier ni convenio (descripciones, parámetros y README)", async () => {
   const all = JSON.stringify(tools);
   assert.doesNotMatch(all, FORBIDDEN, all.match(FORBIDDEN)?.[0]);
