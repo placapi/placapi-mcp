@@ -1,6 +1,6 @@
 // GENERADO por scripts/generate.mjs desde openapi.json (PlacApi API 1.0.0).
 // No editar a mano: cambiar el OpenAPI o scripts/tool-names.mjs y correr `npm run build`.
-export const PACKAGE_VERSION = "0.1.2";
+export const PACKAGE_VERSION = "0.1.3";
 export const TOOLS = [
     {
         "name": "colombia_ficha_runt_soat_tecnomecanica_por_placa",
@@ -4349,7 +4349,7 @@ export const TOOLS = [
     {
         "name": "internacional_notificaciones_rojas_interpol",
         "title": "Notificaciones rojas (INTERPOL)",
-        "description": "PlacApi: Notificaciones rojas (INTERPOL). Notificaciones rojas públicas de INTERPOL por nombre. Nombres y apellidos van SEPARADOS porque la fuente los filtra por campos distintos; mandarlo todo junto en uno solo no encuentra nada. Devuelve cada notificación con su identificador oficial, fecha de nacimiento, nacionalidades y el enlace a la ficha pública. Cuesta 1 crédito por consulta con datos.",
+        "description": "PlacApi: Notificaciones rojas (INTERPOL). Notificaciones rojas públicas de INTERPOL por nombre. Nombres y apellidos van SEPARADOS porque la fuente los filtra por campos distintos; mandarlo todo junto en uno solo no encuentra nada. La búsqueda cubre las variantes de tilde y mayúsculas, y devuelve cada notificación con su identificador oficial, fecha de nacimiento, nacionalidades y el enlace a la ficha pública. Cuesta 1 crédito por consulta con datos.",
         "path": "/notificaciones-internacionales",
         "inputSchema": {
             "type": "object",

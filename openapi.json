@@ -8430,7 +8430,7 @@
         "tags": [
           "Antecedentes de personas"
         ],
-        "description": "Antecedentes de medidas correctivas de la Policía Nacional por documento: si la persona tiene medidas correctivas pendientes por cumplir en el Registro Nacional de Medidas Correctivas (**RNMC**), creado por la **Ley 1801 de 2016**, el Código Nacional de Seguridad y Convivencia Ciudadana. Son las sanciones por comportamientos contrarios a la convivencia —riñas, consumo en espacio público, porte de armas blancas, ruido— y quedan pendientes hasta que la persona paga la multa o cumple la medida pedagógica. **No es lo mismo que `/api/antecedentes-judiciales`**: aquél son asuntos pendientes con autoridades JUDICIALES y éste sanciones de POLICÍA; una persona limpia en uno puede no estarlo en el otro, así que una verificación seria consulta los dos. Devuelve el veredicto, el nombre completo del titular **sin enmascarar** (solo con cédula de ciudadanía: con los demás tipos el certificado no lo trae y `nombre` viene vacío), el número de registro con el que se verifica el certificado ante la Policía —ese número lo imprime la Policía solo en el certificado SIN medidas; cuando el certificado trae medidas, ese campo viene vacío— y el texto oficial literal, listo para mostrar o imprimir. Con cédula de ciudadanía (`CC`) requiere la **fecha de expedición** del documento: la exige la fuente para autenticar, no nosotros. Con cédula de extranjería, tarjeta de identidad, pasaporte, PPT o PEP el registro no la pide: la que llegue se ignora. El registro no tiene PPT ni PEP; esos dos se consultan como documento de identificación extranjero y como cédula de extranjería, y cuenta la medida que aparezca con cualquiera de los dos. Una respuesta \"no tiene medidas\" **COBRA** —es el dato que se vino a comprar—; una fecha que no coincide responde 404 y no cobra. ⚠️ **Advertencia de cobertura que conviene conocer**: el registro certifica \"sin medidas correctivas\" también para documentos que **no existen**, así que este veredicto no prueba que la persona exista; para eso está `/api/cedula`. Fuera de la cédula ni siquiera hay fecha que valide: cualquier número sin registros sale \"sin medidas\". Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "description": "Antecedentes de medidas correctivas de la Policía Nacional por documento: si la persona tiene medidas correctivas pendientes por cumplir en el Registro Nacional de Medidas Correctivas (**RNMC**), creado por la **Ley 1801 de 2016**, el Código Nacional de Seguridad y Convivencia Ciudadana. Son las sanciones por comportamientos contrarios a la convivencia —riñas, consumo en espacio público, porte de armas blancas, ruido— y quedan pendientes hasta que la persona paga la multa o cumple la medida pedagógica. **No es lo mismo que `/api/antecedentes-judiciales`**: aquél son asuntos pendientes con autoridades JUDICIALES y éste sanciones de POLICÍA; una persona limpia en uno puede no estarlo en el otro, así que una verificación seria consulta los dos. Devuelve el veredicto, el nombre completo del titular **sin enmascarar** (solo con cédula de ciudadanía, y no siempre: con los demás tipos el certificado no lo trae y `nombre` viene vacío), el número de registro con el que se verifica el certificado ante la Policía —ese número lo imprime la Policía solo en el certificado SIN medidas; cuando el certificado trae medidas, ese campo viene vacío— y el texto oficial literal, listo para mostrar o imprimir. Con cédula de ciudadanía (`CC`) requiere la **fecha de expedición** del documento: la exige la fuente para autenticar, no nosotros. Con cédula de extranjería, tarjeta de identidad, pasaporte, PPT o PEP el registro no la pide: la que llegue se ignora. El registro no tiene PPT ni PEP; esos dos se consultan como documento de identificación extranjero y como cédula de extranjería, y cuenta la medida que aparezca con cualquiera de los dos. Una respuesta \"no tiene medidas\" **COBRA** —es el dato que se vino a comprar—. Si el registro rechaza la fecha, responde 404 y no cobra; pero a veces emite el certificado **sin comprobar la fecha**, y se reconoce porque `nombre` llega vacío aunque el documento sea `CC`: en ese caso confirma que el número esté bien escrito antes de usar el veredicto. ⚠️ **Advertencia de cobertura que conviene conocer**: el registro certifica \"sin medidas correctivas\" también para documentos que **no existen**, así que este veredicto no prueba que la persona exista; para eso está `/api/cedula`. Fuera de la cédula ni siquiera hay fecha que valide: cualquier número sin registros sale \"sin medidas\". Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -8562,7 +8562,7 @@
                   "nombre": {
                     "type": "string",
                     "example": "JUAN PEREZ GOMEZ",
-                    "description": "Nombre completo de la persona o razón social. El orden no importa: la comparación es por palabras, sin tildes ni puntuación. Va en alfabeto latino, como en el documento. Se exige que TODAS las palabras del nombre aparezcan en el registro, así que apellidos sueltos devuelven muchas coincidencias y nombres completos muy pocas."
+                    "description": "Nombre completo de la persona o razón social. El orden no importa: la comparación es por palabras, sin tildes ni puntuación. Va en alfabeto latino, como en el documento. También sale quien figura en la lista con menos nombres que los que envías: «JUAN CARLOS PEREZ GOMEZ» encuentra a «PEREZ GOMEZ, Juan», con un puntaje menor que 1. Un apellido suelto devuelve muchas coincidencias y un nombre completo, pocas: para descartar un homónimo compara `documentos` y `fechasNacimiento`."
                   },
                   "refresh": {
                     "type": "boolean",
@@ -8670,7 +8670,7 @@
                   "nombre": {
                     "type": "string",
                     "example": "JUAN PEREZ GOMEZ",
-                    "description": "Nombre completo de la persona o razón social, en cualquier orden. La comparación es por palabras, sin tildes ni puntuación, y cubre también los alias que registra cada lista. Va en alfabeto latino, como en el documento. Se exige que TODAS las palabras del nombre aparezcan en el registro, así que un apellido suelto devuelve muchas coincidencias y un nombre completo muy pocas."
+                    "description": "Nombre completo de la persona o razón social, en cualquier orden. La comparación es por palabras, sin tildes ni puntuación, y cubre también los alias que registra cada lista. Va en alfabeto latino, como en el documento. También sale quien figura en una lista con menos nombres que los que envías: «JUAN CARLOS PEREZ GOMEZ» encuentra a «PEREZ GOMEZ, Juan», con un puntaje menor que 1. Un apellido suelto devuelve muchas coincidencias y un nombre completo, pocas: para descartar un homónimo compara `documentos` y `fechasNacimiento` cuando la lista los publica."
                   },
                   "refresh": {
                     "type": "boolean",
@@ -8796,7 +8796,7 @@
         "tags": [
           "Antecedentes de personas"
         ],
-        "description": "Notificaciones rojas públicas de INTERPOL por nombre. Nombres y apellidos van SEPARADOS porque la fuente los filtra por campos distintos; mandarlo todo junto en uno solo no encuentra nada. Devuelve cada notificación con su identificador oficial, fecha de nacimiento, nacionalidades y el enlace a la ficha pública. Cuesta 1 crédito. **Hoy responde 503 `fuente_no_disponible` y no cobra**: la fuente rechaza todas nuestras salidas de red y queda pendiente habilitar una que acepte. Costo: 1 crédito por consulta con datos.",
+        "description": "Notificaciones rojas públicas de INTERPOL por nombre. Nombres y apellidos van SEPARADOS porque la fuente los filtra por campos distintos; mandarlo todo junto en uno solo no encuentra nada. La búsqueda cubre las variantes de tilde y mayúsculas, y devuelve cada notificación con su identificador oficial, fecha de nacimiento, nacionalidades y el enlace a la ficha pública. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -8851,14 +8851,14 @@
                     "totalCoincidencias": 1,
                     "notificaciones": [
                       {
-                        "id": "2025/81694",
+                        "id": "2099/12345",
                         "nombres": "JUAN",
                         "apellidos": "PEREZ GOMEZ",
                         "fechaNacimiento": "1985/03/14",
                         "nacionalidades": [
                           "CO"
                         ],
-                        "fichaUrl": "https://www.interpol.int/en/How-we-work/Notices/Red-Notices/View-Red-Notices#2025-81694"
+                        "fichaUrl": "https://www.interpol.int/en/How-we-work/Notices/Red-Notices/View-Red-Notices#2099-12345"
                       }
                     ]
                   },
